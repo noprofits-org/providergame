@@ -1,0 +1,21 @@
+{
+  "name": "fcs-provider-game",
+  "version": "1.0.0",
+  "description": "FCS Provider Game - A game about managing cloud infrastructure providers",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "flashcards": "node src/flashcards.js"
+  },
+  "keywords": ["game", "cloud", "provider", "fcs"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "inquirer": "^9.2.14",
+    "firebase": "^10.7.1",
+    "dotenv": "^16.3.1"
+  }
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Flashcard Module</title>
+  <link rel="stylesheet" href="src/css/game.css">
+  <link rel="stylesheet" href="src/css/components.css">
+  <link rel="stylesheet" href="src/css/flashcards.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Flashcard Module Test</h1>
+    
+    <section id="flashcardsModule" class="game-module active">
+      <!-- Content will be loaded by module -->
+    </section>
+  </div>
+
+  <script type="module">
+    // Import the flashcard module
+    import { darpFlashcardsModule } from './src/js/darp-flashcards.js';
+    
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', async () => {
+      console.log('Initializing flashcard module...');
+      try {
+        await darpFlashcardsModule.init();
+        console.log('Flashcard module initialized successfully');
+      } catch (error) {
+        console.error('Error initializing flashcard module:', error);
+      }
+    });
+    
+    // Add to window for debugging
+    window.darpFlashcardsModule = darpFlashcardsModule;
+  </script>
+</body>
+</html>

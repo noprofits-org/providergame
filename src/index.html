@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FCS DARP Documentation Training</title>
+  <meta name="description" content="Interactive training game for FCS Provider Documentation">
+  
+  <!-- Firebase Scripts -->
+  <script defer src="/__/firebase/12.1.0/firebase-app-compat.js"></script>
+  <script defer src="/__/firebase/12.1.0/firebase-auth-compat.js"></script>
+  <script defer src="/__/firebase/12.1.0/firebase-firestore-compat.js"></script>
+  <script defer src="/__/firebase/12.1.0/firebase-functions-compat.js"></script>
+  <script defer src="/__/firebase/12.1.0/firebase-messaging-compat.js"></script>
+  <script defer src="/__/firebase/12.1.0/firebase-storage-compat.js"></script>
+  <script defer src="/__/firebase/12.1.0/firebase-analytics-compat.js"></script>
+  <script defer src="/__/firebase/12.1.0/firebase-remote-config-compat.js"></script>
+  <script defer src="/__/firebase/12.1.0/firebase-performance-compat.js"></script>
+  <script defer src="/__/firebase/init.js?useEmulator=true"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/flashcards.css">
+  <link rel="stylesheet" href="css/scenarios.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-title">FCS DARP Documentation Training</h1>
+      <p class="site-subtitle">Master Provider Documentation Through Interactive Learning</p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-nav" role="navigation">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a href="#home" class="nav-link active" data-module="home">Home</a></li>
+        <li><a href="#flashcards" class="nav-link" data-module="flashcards">Flashcards</a></li>
+        <li><a href="#scenarios" class="nav-link" data-module="scenarios">Scenarios</a></li>
+        <li><a href="#quiz" class="nav-link" data-module="quiz">Quiz</a></li>
+        <li><a href="#progress" class="nav-link" data-module="progress">Progress</a></li>
+      </ul>
+      <div class="user-info">
+        <span id="userDisplay" class="user-display"></span>
+        <button id="authButton" class="auth-button">Sign In</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Home Module -->
+      <section id="homeModule" class="game-module active">
+        <h2>Welcome to FCS Provider Training</h2>
+        <div class="learning-path">
+          <h3>Your Learning Journey</h3>
+          <div class="path-stages">
+            <div class="stage foundation">
+              <h4>1. Foundation</h4>
+              <p>Learn basic concepts through flashcards</p>
+              <button class="btn btn-primary" onclick="navigateToModule('flashcards')">Start Flashcards</button>
+            </div>
+            <div class="stage recognition">
+              <h4>2. Recognition</h4>
+              <p>Apply knowledge in real scenarios</p>
+              <button class="btn btn-secondary" onclick="navigateToModule('scenarios')">Practice Scenarios</button>
+            </div>
+            <div class="stage application">
+              <h4>3. Application</h4>
+              <p>Test your understanding</p>
+              <button class="btn btn-secondary" onclick="navigateToModule('quiz')">Take Quiz</button>
+            </div>
+            <div class="stage mastery">
+              <h4>4. Mastery</h4>
+              <p>Track your progress</p>
+              <button class="btn btn-secondary" onclick="navigateToModule('progress')">View Progress</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="quick-stats">
+          <h3>Your Stats</h3>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-value" id="totalSessions">0</span>
+              <span class="stat-label">Sessions</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="averageScore">0%</span>
+              <span class="stat-label">Average Score</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="streak">0</span>
+              <span class="stat-label">Day Streak</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flashcards Module -->
+      <section id="flashcardsModule" class="game-module">
+        <!-- Content will be dynamically loaded by darp-flashcards.js -->
+      </section>
+
+      <!-- Scenarios Module -->
+      <section id="scenariosModule" class="game-module">
+        <h2>Provider Scenarios</h2>
+        <div class="scenario-list">
+          <div class="scenario-card">
+            <h3>Loading scenarios...</h3>
+            <p>Scenarios will be loaded from the game engine</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiz Module -->
+      <section id="quizModule" class="game-module">
+        <h2>Knowledge Quiz</h2>
+        <div class="quiz-container">
+          <div class="quiz-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">0 / 10 Questions</span>
+          </div>
+          <div class="quiz-content">
+            <h3>Ready to test your knowledge?</h3>
+            <p>Click start to begin the quiz</p>
+            <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress Module -->
+      <section id="progressModule" class="game-module">
+        <h2>Your Progress</h2>
+        <div class="progress-overview">
+          <div class="achievement-grid">
+            <div class="achievement">
+              <div class="achievement-icon">🎯</div>
+              <h4>Quick Learner</h4>
+              <p>Complete 10 flashcards</p>
+              <div class="achievement-progress">
+                <div class="progress-bar small">
+                  <div class="progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="achievement">
+              <div class="achievement-icon">🏆</div>
+              <h4>Scenario Master</h4>
+              <p>Complete all scenarios</p>
+              <div class="achievement-progress">
+                <div class="progress-bar small">
+                  <div class="progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="achievement">
+              <div class="achievement-icon">📚</div>
+              <h4>Documentation Expert</h4>
+              <p>Score 90% on quiz</p>
+              <div class="achievement-progress">
+                <div class="progress-bar small">
+                  <div class="progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024 FCS Provider Training. Built for effective learning.</p>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeAuthModal()">&times;</span>
+      <h2 id="authTitle">Sign In</h2>
+      <form id="authForm">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <div class="form-group" id="nameGroup" style="display: none;">
+          <label for="displayName">Display Name</label>
+          <input type="text" id="displayName" name="displayName">
+        </div>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+        <p class="auth-switch">
+          Don't have an account? 
+          <a href="#" onclick="toggleAuthMode(event)">Sign Up</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/gameEngine.js" type="module"></script>
+  <script src="js/darp-flashcards.js" type="module"></script>
+  <script src="js/scenarios.js" type="module"></script>
+  <script src="js/quiz.js" type="module"></script>
+</body>
+</html>

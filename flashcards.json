@@ -1,0 +1,124 @@
+{
+  "flashcards": [
+    {
+      "id": 1,
+      "category": "Game Mechanics",
+      "question": "What is the main objective of FCS Provider Game?",
+      "answer": "Manage cloud infrastructure providers while keeping customers satisfied, maintaining positive cash flow and reputation above 20%"
+    },
+    {
+      "id": 2,
+      "category": "Game Mechanics",
+      "question": "What are the three cloud providers in the game?",
+      "answer": "AWS (99% reliability, $150 cost, 2000 capacity), Azure (98% reliability, $140 cost, 1800 capacity), Google Cloud (97% reliability, $130 cost, 1600 capacity)"
+    },
+    {
+      "id": 3,
+      "category": "Game Mechanics",
+      "question": "What causes game over?",
+      "answer": "Game ends when money goes below $0 or reputation drops below 20%"
+    },
+    {
+      "id": 4,
+      "category": "Game Mechanics",
+      "question": "How is revenue calculated each turn?",
+      "answer": "Revenue = currentLoad * 2 for each online provider"
+    },
+    {
+      "id": 5,
+      "category": "Game Mechanics",
+      "question": "How are costs calculated each turn?",
+      "answer": "For online providers: baseCost + (currentLoad * 0.5). For offline providers: baseCost * 0.5"
+    },
+    {
+      "id": 6,
+      "category": "Game Mechanics",
+      "question": "What happens to customer satisfaction?",
+      "answer": "Updated based on service quality: (serviceQuality - 0.8) * 10. Service quality equals provider reliability if online, 0 if offline"
+    },
+    {
+      "id": 7,
+      "category": "Game Mechanics",
+      "question": "When do customers churn?",
+      "answer": "Customers churn when satisfaction drops below 30% and they have a provider assigned"
+    },
+    {
+      "id": 8,
+      "category": "Game Mechanics",
+      "question": "How often are new customers added?",
+      "answer": "A new customer is added every 3 turns"
+    },
+    {
+      "id": 9,
+      "category": "Game Mechanics",
+      "question": "What does repairing a provider cost?",
+      "answer": "$500 to repair an offline provider"
+    },
+    {
+      "id": 10,
+      "category": "Code Architecture",
+      "question": "What are the main classes in the game?",
+      "answer": "Provider, Customer, and GameEngine classes"
+    },
+    {
+      "id": 11,
+      "category": "Code Architecture",
+      "question": "What properties does a Provider have?",
+      "answer": "id, name, reliability, cost, capacity, currentLoad, and status (online/offline/maintenance)"
+    },
+    {
+      "id": 12,
+      "category": "Code Architecture",
+      "question": "What properties does a Customer have?",
+      "answer": "id, name, demand, satisfaction, and provider (optional)"
+    },
+    {
+      "id": 13,
+      "category": "Code Architecture",
+      "question": "What does the GameState object contain?",
+      "answer": "providers array, customers array, money, reputation, turn number, and gameOver flag"
+    },
+    {
+      "id": 14,
+      "category": "Code Architecture",
+      "question": "What is the purpose of Provider.addLoad()?",
+      "answer": "Adds customer demand to provider if capacity allows and provider is online, returns boolean success"
+    },
+    {
+      "id": 15,
+      "category": "Code Architecture",
+      "question": "What does Provider.simulateReliability() do?",
+      "answer": "Randomly sets provider status to offline based on reliability percentage using Math.random()"
+    },
+    {
+      "id": 16,
+      "category": "Code Architecture",
+      "question": "How does the game handle customer assignment?",
+      "answer": "GameEngine.assignCustomerToProvider() checks capacity, adds load to new provider, removes from old provider if exists"
+    },
+    {
+      "id": 17,
+      "category": "Code Architecture",
+      "question": "What technologies does the game use?",
+      "answer": "Node.js with ES6 modules, Chalk for colored terminal output, and Inquirer for interactive prompts"
+    },
+    {
+      "id": 18,
+      "category": "Strategy",
+      "question": "What's a good strategy for provider selection?",
+      "answer": "Balance reliability vs cost - AWS is most reliable but expensive, Google Cloud is cheapest but less reliable"
+    },
+    {
+      "id": 19,
+      "category": "Strategy",
+      "question": "How should you manage provider capacity?",
+      "answer": "Don't overload providers - leave some capacity buffer to handle new customers and avoid forced migrations"
+    },
+    {
+      "id": 20,
+      "category": "Strategy",
+      "question": "When should you repair offline providers?",
+      "answer": "Repair immediately if you have customers on that provider or if you need the capacity, but watch your cash flow"
+    }
+  ]
+}

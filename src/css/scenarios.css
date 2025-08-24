@@ -1,0 +1,452 @@
+/* FCS Provider Game - Scenarios Styles */
+
+/* Scenarios List */
+.scenarios-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.scenarios-header h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.scenarios-header p {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+}
+
+.score-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--bg-secondary);
+  padding: 0.5rem 1.5rem;
+  border-radius: 2rem;
+  margin-top: 1rem;
+}
+
+.score-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.score-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* Category Sections */
+.category-section {
+  margin-bottom: 3rem;
+}
+
+.category-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.scenarios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Scenario Cards */
+.scenario-card {
+  background-color: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.scenario-card:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.scenario-card h4 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.scenario-card p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+.scenario-meta {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.difficulty {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.difficulty.easy {
+  background-color: #10b981;
+  color: white;
+}
+
+.difficulty.medium {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.difficulty.hard {
+  background-color: #ef4444;
+  color: white;
+}
+
+.points {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Comparison Scenario View */
+.comparison-scenario {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.scenario-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.back-btn {
+  padding: 0.5rem 1rem;
+}
+
+.scenario-info {
+  flex: 1;
+}
+
+.scenario-info h2 {
+  margin-bottom: 0.5rem;
+}
+
+.category {
+  display: inline-block;
+  background-color: var(--bg-secondary);
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  margin-right: 0.5rem;
+}
+
+/* Situation Section */
+.scenario-situation {
+  background-color: var(--bg-secondary);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+}
+
+.scenario-situation h3 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.scenario-situation p {
+  line-height: 1.8;
+  margin-bottom: 0.5rem;
+}
+
+.scenario-situation .context {
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-top: 1rem;
+}
+
+/* Comparison Prompt */
+.comparison-prompt {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.comparison-prompt h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.comparison-prompt p {
+  color: var(--text-secondary);
+}
+
+/* DARP Options */
+.darp-options {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.darp-option {
+  background-color: var(--bg-primary);
+  border: 3px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.darp-option:hover:not(.correct):not(.incorrect) {
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow);
+}
+
+.darp-option.selected:not(.correct):not(.incorrect) {
+  border-color: var(--primary-color);
+  background-color: rgba(37, 99, 235, 0.05);
+}
+
+.darp-option.correct {
+  border-color: var(--success-color);
+  background-color: rgba(34, 197, 94, 0.05);
+}
+
+.darp-option.incorrect {
+  border-color: var(--danger-color);
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+/* Option Header */
+.option-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.option-label {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--primary-color);
+}
+
+.correct-badge,
+.incorrect-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.correct-badge {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.incorrect-badge {
+  background-color: var(--danger-color);
+  color: white;
+}
+
+/* DARP Note Display */
+.darp-note-display {
+  background-color: var(--bg-secondary);
+  padding: 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+}
+
+.darp-section {
+  margin-bottom: 1rem;
+}
+
+.darp-section:last-child {
+  margin-bottom: 0;
+}
+
+.darp-section strong {
+  display: block;
+  color: var(--primary-color);
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+.darp-section p {
+  line-height: 1.6;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.select-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* Feedback Section */
+.feedback-section {
+  padding: 2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  animation: slideIn 0.3s ease-out;
+}
+
+.feedback-section.success {
+  background-color: rgba(34, 197, 94, 0.1);
+  border: 2px solid var(--success-color);
+}
+
+.feedback-section.error {
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 2px solid var(--danger-color);
+}
+
+.feedback-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.feedback-section.success h3 {
+  color: var(--success-color);
+}
+
+.feedback-section.error h3 {
+  color: var(--danger-color);
+}
+
+.try-again {
+  font-weight: 600;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background-color: rgba(245, 158, 11, 0.1);
+  border-radius: var(--radius);
+  color: #92400e;
+}
+
+/* Learning Points */
+.learning-points {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.learning-points h4 {
+  font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.learning-points ul {
+  list-style: none;
+  padding: 0;
+}
+
+.learning-points li {
+  padding-left: 1.5rem;
+  position: relative;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.learning-points li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+/* Manual Reference */
+.manual-reference {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+}
+
+.manual-reference strong {
+  color: var(--primary-color);
+}
+
+/* Scenario Actions */
+.scenario-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .scenarios-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .scenario-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .darp-option {
+    padding: 1rem;
+  }
+  
+  .darp-section p {
+    font-size: 0.875rem;
+  }
+  
+  .learning-points {
+    font-size: 0.875rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .back-btn,
+  .select-btn,
+  .scenario-actions {
+    display: none;
+  }
+  
+  .darp-option {
+    page-break-inside: avoid;
+    border: 1px solid #000;
+    margin-bottom: 1rem;
+  }
+  
+  .feedback-section {
+    page-break-inside: avoid;
+  }
+}

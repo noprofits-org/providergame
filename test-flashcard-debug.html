@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcard Debug Test</title>
+  <link rel="stylesheet" href="src/css/game.css">
+  <link rel="stylesheet" href="src/css/components.css">
+  <link rel="stylesheet" href="src/css/flashcards.css">
+  <style>
+    .debug-panel {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-height: 300px;
+      overflow-y: auto;
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    .debug-log {
+      margin: 2px 0;
+    }
+    .debug-error {
+      color: #ef4444;
+    }
+    .debug-warn {
+      color: #f59e0b;
+    }
+    .debug-info {
+      color: #3b82f6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Flashcard Module Debug Test</h1>
+    
+    <div style="margin: 20px 0;">
+      <button onclick="testDataLoad()">Test Data Load</button>
+      <button onclick="testRender()">Test Render</button>
+      <button onclick="testFlip()">Test Flip</button>
+      <button onclick="clearDebug()">Clear Debug</button>
+    </div>
+    
+    <section id="flashcardsModule" class="game-module active">
+      <!-- Content will be loaded by module -->
+    </section>
+  </div>
+
+  <div class="debug-panel" id="debugPanel">
+    <h3>Debug Console</h3>
+    <div id="debugOutput"></div>
+  </div>
+
+  <script type="module">
+    import { darpFlashcardsModule } from './src/js/darp-flashcards.js';
+    import { getAllFlashcards, darpFlashcards } from './src/data/darp-flashcards.js';
+    
+    // Override console methods to capture output
+    const debugOutput = document.getElementById('debugOutput');
+    const originalLog = console.log;
+    const originalError = console.error;
+    const originalWarn = console.warn;
+    
+    function addDebugLine(type, ...args) {
+      const line = document.createElement('div');
+      line.className = `debug-log debug-${type}`;
+      line.textContent = `[${type.toUpperCase()}] ${args.map(arg => 
+        typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+      ).join(' ')}`;
+      debugOutput.appendChild(line);
+      debugOutput.scrollTop = debugOutput.scrollHeight;
+    }
+    
+    console.log = (...args) => {
+      originalLog(...args);
+      addDebugLine('info', ...args);
+    };
+    
+    console.error = (...args) => {
+      originalError(...args);
+      addDebugLine('error', ...args);
+    };
+    
+    console.warn = (...args) => {
+      originalWarn(...args);
+      addDebugLine('warn', ...args);
+    };
+    
+    // Test functions
+    window.testDataLoad = async function() {
+      console.log('Testing data load...');
+      try {
+        // Test static data
+        console.log('Static flashcards available:', darpFlashcards.length);
+        console.log('First card:', darpFlashcards[0]);
+        
+        // Test getAllFlashcards
+        const allCards = getAllFlashcards();
+        console.log('Total cards from getAllFlashcards:', allCards.length);
+        
+        // Verify card structure
+        const sampleCard = allCards[0];
+        console.log('Card has front:', 'front' in sampleCard);
+        console.log('Card has back:', 'back' in sampleCard);
+        console.log('Front content type:', typeof sampleCard.front);
+        console.log('Back content type:', typeof sampleCard.back);
+        console.log('Front content:', sampleCard.front);
+        console.log('Back content:', sampleCard.back);
+      } catch (error) {
+        console.error('Error in testDataLoad:', error);
+      }
+    };
+    
+    window.testRender = async function() {
+      console.log('Testing render...');
+      try {
+        await darpFlashcardsModule.init();
+        console.log('Module initialized');
+        
+        // Check DOM
+        const flashcard = document.getElementById('flashcard');
+        console.log('Flashcard element found:', !!flashcard);
+        
+        const frontContent = document.querySelector('.flashcard-front .card-content');
+        const backContent = document.querySelector('.flashcard-back .card-content');
+        
+        console.log('Front content element found:', !!frontContent);
+        console.log('Back content element found:', !!backContent);
+        console.log('Front innerHTML length:', frontContent?.innerHTML.length);
+        console.log('Back innerHTML length:', backContent?.innerHTML.length);
+      } catch (error) {
+        console.error('Error in testRender:', error);
+      }
+    };
+    
+    window.testFlip = function() {
+      console.log('Testing flip...');
+      const flashcard = document.getElementById('flashcard');
+      if (flashcard) {
+        flashcard.click();
+        
+        setTimeout(() => {
+          console.log('After flip - has flipped class:', flashcard.classList.contains('flipped'));
+          
+          // Check computed styles
+          const computedStyle = window.getComputedStyle(flashcard);
+          console.log('Transform:', computedStyle.transform);
+        }, 700); // Wait for animation
+      } else {
+        console.error('No flashcard element to flip');
+      }
+    };
+    
+    window.clearDebug = function() {
+      debugOutput.innerHTML = '';
+    };
+    
+    // Auto-init on load
+    window.addEventListener('DOMContentLoaded', async () => {
+      console.log('Page loaded, initializing...');
+      await window.testDataLoad();
+      await window.testRender();
+    });
+    
+    // Expose for debugging
+    window.darpFlashcardsModule = darpFlashcardsModule;
+    window.getAllFlashcards = getAllFlashcards;
+  </script>
+</body>
+</html>

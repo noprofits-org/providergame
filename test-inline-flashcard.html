@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inline Flashcard Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f3f4f6;
+    }
+
+    .flashcard-stage {
+      perspective: 1000px;
+      width: 600px;
+      height: 400px;
+      margin: 0 auto;
+    }
+
+    .flashcard {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-front,
+    .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .flashcard-front {
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .flashcard-back {
+      background: #f0fff4;
+      transform: rotateY(180deg);
+      overflow-y: auto;
+    }
+
+    .question {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1f2937;
+    }
+
+    .answer {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #374151;
+    }
+
+    .debug-info {
+      margin-top: 20px;
+      padding: 10px;
+      background: #e5e7eb;
+      border-radius: 5px;
+      font-family: monospace;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align: center;">Inline Flashcard Test</h1>
+  
+  <div class="flashcard-stage">
+    <div class="flashcard" id="testCard" onclick="flipCard()">
+      <div class="flashcard-front">
+        <div class="question">
+          What does DARP stand for?
+        </div>
+      </div>
+      <div class="flashcard-back">
+        <div class="answer">
+          <h3>DARP stands for:</h3>
+          <ul>
+            <li><strong>D</strong>escription (or Date) - What happened and when</li>
+            <li><strong>A</strong>ssessment - Your professional evaluation</li>
+            <li><strong>R</strong>esponse - How the client reacted</li>
+            <li><strong>P</strong>lan - Next steps with timelines</li>
+          </ul>
+          <p>These are the four required components of every FCS progress note.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="debug-info" id="debug">
+    <p><strong>Instructions:</strong> Click the card to flip it. The front shows the question, the back shows the answer.</p>
+    <p><strong>Status:</strong> <span id="status">Card is showing front side</span></p>
+    <p><strong>Transform:</strong> <span id="transform">none</span></p>
+  </div>
+
+  <script>
+    function flipCard() {
+      const card = document.getElementById('testCard');
+      const status = document.getElementById('status');
+      const transform = document.getElementById('transform');
+      
+      card.classList.toggle('flipped');
+      
+      const isFlipped = card.classList.contains('flipped');
+      status.textContent = isFlipped ? 'Card is showing back side (flipped)' : 'Card is showing front side';
+      
+      // Check computed transform
+      setTimeout(() => {
+        const computed = window.getComputedStyle(card);
+        transform.textContent = computed.transform;
+      }, 100);
+      
+      console.log('Card flipped:', isFlipped);
+    }
+    
+    // Test visibility of both sides
+    window.addEventListener('load', () => {
+      const front = document.querySelector('.flashcard-front');
+      const back = document.querySelector('.flashcard-back');
+      
+      console.log('Front visibility:', window.getComputedStyle(front).backfaceVisibility);
+      console.log('Back visibility:', window.getComputedStyle(back).backfaceVisibility);
+      console.log('Front content:', front.textContent.trim());
+      console.log('Back content:', back.textContent.trim().substring(0, 50) + '...');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcard Test</title>
+  <style>
+    :root {
+      --bg-primary: white;
+      --bg-secondary: #f3f4f6;
+      --text-primary: #1f2937;
+      --text-secondary: #6b7280;
+      --primary-color: #2563eb;
+      --success-color: #22c55e;
+      --warning-color: #f59e0b;
+      --danger-color: #ef4444;
+      --border-color: #e5e7eb;
+      --radius: 0.5rem;
+      --shadow: 0 1px 3px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f3f4f6;
+    }
+
+    /* Test Flip Card */
+    .test-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .flashcard-stage {
+      perspective: 1000px;
+      height: 400px;
+      margin-bottom: 20px;
+    }
+
+    .flashcard {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-front,
+    .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      padding: 2rem;
+      background: white;
+      border: 2px solid #e5e7eb;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: #f0fff4;
+    }
+
+    .card-category {
+      background-color: #2563eb;
+      color: white;
+      padding: 0.25rem 1rem;
+      border-radius: 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      width: fit-content;
+    }
+
+    .card-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-size: 1.125rem;
+    }
+
+    .flip-hint {
+      font-size: 0.875rem;
+      color: #6b7280;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background-color: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div class="test-container">
+    <h1>Flashcard Flip Test</h1>
+    
+    <div class="flashcard-stage">
+      <div class="flashcard" id="testCard">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="card-category">DARP Basics</div>
+            <div class="card-content">
+              <h3>What does DARP stand for?</h3>
+            </div>
+            <div class="flip-hint">Click to flip</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="card-category">DARP Basics</div>
+            <div class="card-content">
+              <p><strong>D</strong>escription (or Date)</p>
+              <p><strong>A</strong>ssessment</p>
+              <p><strong>R</strong>esponse</p>
+              <p><strong>P</strong>lan</p>
+              <p>The four required components of every FCS progress note.</p>
+            </div>
+            <div class="flip-hint">Click to flip back</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <button onclick="flipCard()">Manual Flip</button>
+      <button onclick="resetCard()">Reset</button>
+    </div>
+
+    <div id="status" style="margin-top: 20px; padding: 10px; background: #e5e7eb; border-radius: 5px;">
+      <p>Status: Card is ready. Click the card or button to flip.</p>
+    </div>
+  </div>
+
+  <script>
+    const card = document.getElementById('testCard');
+    const status = document.getElementById('status');
+    
+    // Click event on card
+    card.addEventListener('click', function() {
+      flipCard();
+    });
+    
+    function flipCard() {
+      card.classList.toggle('flipped');
+      const isFlipped = card.classList.contains('flipped');
+      status.innerHTML = `<p>Status: Card is ${isFlipped ? 'flipped (showing back)' : 'not flipped (showing front)'}</p>`;
+      console.log('Card flipped:', isFlipped);
+    }
+    
+    function resetCard() {
+      card.classList.remove('flipped');
+      status.innerHTML = '<p>Status: Card reset to front side</p>';
+    }
+    
+    // Test CSS computed styles
+    window.addEventListener('load', function() {
+      const front = document.querySelector('.flashcard-front');
+      const back = document.querySelector('.flashcard-back');
+      
+      console.log('Front backface-visibility:', getComputedStyle(front).backfaceVisibility);
+      console.log('Back backface-visibility:', getComputedStyle(back).backfaceVisibility);
+      console.log('Back transform:', getComputedStyle(back).transform);
+    });
+  </script>
+</body>
+</html>
